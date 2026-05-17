@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Electro Payment</title>
+
+  <style>
+
+    /* ================= GOOGLE FONT ================= */
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    /* ================= RESET ================= */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+    }
+
+    /* ================= PAGE BANNER ================= */
+
+    .page-banner{
+      background:#ff9800;
+      color:white;
+      padding:60px 0;
+      text-align:center;
+    }
+
+    .page-banner h1{
+      font-size:55px;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    .page-banner p{
+      font-size:18px;
+    }
+
+    /* ================= PAYMENT SECTION ================= */
+
+    .payment-section{
+      padding:60px 0;
+    }
+
+    .payment-box{
+      max-width:750px;
+      margin:auto;
+      background:white;
+      padding:40px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .payment-box h2{
+      text-align:center;
+      margin-bottom:30px;
+      color:#333;
+      font-size:40px;
+      font-weight:700;
+    }
+
+    /* ================= ORDER INFO ================= */
+
+    .order-info{
+      background:#f8f8f8;
+      padding:25px;
+      border-radius:10px;
+      margin-bottom:30px;
+    }
+
+    .order-info div{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:15px;
+      color:#555;
+      font-size:18px;
+    }
+
+    .order-total{
+      border-top:2px solid #ddd;
+      padding-top:15px;
+      font-size:24px;
+      font-weight:700;
+      color:#222;
+    }
+
+    /* ================= PAYMENT METHOD ================= */
+
+    .selected-method{
+      background:#fff7ed;
+      border:1px solid #ff9800;
+      padding:18px;
+      border-radius:10px;
+      margin-bottom:30px;
+      text-align:center;
+      font-size:20px;
+      font-weight:600;
+      color:#ff6f00;
+    }
+
+    /* ================= CARD FORM ================= */
+
+    .card-form{
+      margin-top:20px;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:8px;
+      color:#555;
+      font-weight:600;
+    }
+
+    .form-group input{
+      width:100%;
+      padding:15px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      outline:none;
+      font-size:16px;
+      transition:0.3s;
+    }
+
+    .form-group input:focus{
+      border-color:#ff9800;
+    }
+
+    .form-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    /* ================= UPI SECTION ================= */
+
+    .upi-box{
+      display:none;
+      margin-top:20px;
+    }
+
+    /* ================= COD MESSAGE ================= */
+
+    .cod-message{
+      display:none;
+      background:#f0fff4;
+      border:1px solid #22c55e;
+      padding:20px;
+      border-radius:10px;
+      color:#15803d;
+      font-size:18px;
+      margin-top:20px;
+      text-align:center;
+      line-height:30px;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .pay-btn{
+      width:100%;
+      border:none;
+      background:#ff3b1f;
+      color:white;
+      padding:18px;
+      border-radius:50px;
+      font-size:22px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:25px;
+    }
+
+    .pay-btn:hover{
+      background:#d92d13;
+    }
+
+    /* ================= COD BUTTON ================= */
+
+    .confirm-btn{
+      display:none;
+      width:100%;
+      background:#22c55e;
+      color:white;
+      text-align:center;
+      padding:18px;
+      border-radius:50px;
+      font-size:22px;
+      font-weight:600;
+      margin-top:25px;
+      transition:0.3s;
+    }
+
+    .confirm-btn:hover{
+      background:#16a34a;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:768px){
+
+      .payment-box{
+        padding:25px;
+      }
+
+      .payment-box h2{
+        font-size:32px;
+      }
+
+      .form-row{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:576px){
+
+      .page-banner h1{
+        font-size:40px;
+      }
+
+      .selected-method{
+        font-size:18px;
+      }
+
+      .pay-btn,
+      .confirm-btn{
+        font-size:18px;
+        padding:16px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+
+  <div id="header"></div>
+
+  <!-- ================= PAGE BANNER ================= -->
+
+  <section class="page-banner">
+
+    <div class="container">
+
+      <h1>Payment</h1>
+
+      <p>Home / Payment</p>
+
+    </div>
+
+  </section>
+
+  <!-- ================= PAYMENT SECTION ================= -->
+
+  <section class="payment-section">
+
+    <div class="payment-box">
+
+      <h2>Complete Your Payment</h2>
+
+      <!-- ================= ORDER SUMMARY ================= -->
+
+      <div class="order-info">
+
+        <div>
+
+          <span>Order Amount</span>
+
+          <span id="orderAmount">$0</span>
+
+        </div>
+
+        <div>
+
+          <span>Shipping</span>
+
+          <span>$50</span>
+
+        </div>
+
+        <div class="order-total">
+
+          <span>Total</span>
+
+          <span id="finalTotal">$0</span>
+
+        </div>
+
+      </div>
+
+      <!-- ================= PAYMENT METHOD ================= -->
+
+      <div class="selected-method">
+
+        Selected Payment Method :
+        <span id="selectedPaymentMethod"></span>
+
+      </div>
+
+      <!-- ================= CARD SECTION ================= -->
+
+      <div
+        class="card-form"
+        id="cardSection"
+      >
+
+        <div class="form-group">
+
+          <label>Card Holder Name</label>
+
+          <input
+            type="text"
+            id="cardName"
+            placeholder="Enter Card Holder Name"
+          >
+
+        </div>
+
+        <div class="form-group">
+
+          <label>Card Number</label>
+
+          <input
+            type="text"
+            id="cardNumber"
+            placeholder="1234567890123456"
+            maxlength="16"
+          >
+
+        </div>
+
+        <div class="form-row">
+
+          <div class="form-group">
+
+            <label>Expiry Date</label>
+
+            <input
+              type="text"
+              id="expiry"
+              placeholder="MM/YY"
+            >
+
+          </div>
+
+          <div class="form-group">
+
+            <label>CVV</label>
+
+            <input
+              type="password"
+              id="cvv"
+              placeholder="***"
+              maxlength="3"
+            >
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ================= UPI SECTION ================= -->
+
+      <div
+        class="upi-box"
+        id="upiSection"
+      >
+
+        <div class="form-group">
+
+          <label>UPI ID</label>
+
+          <input
+            type="text"
+            id="upiId"
+            placeholder="example@upi"
+          >
+
+        </div>
+
+      </div>
+
+      <!-- ================= COD MESSAGE ================= -->
+
+      <div
+        class="cod-message"
+        id="codSection"
+      >
+
+        Cash On Delivery Selected.
+        <br>
+        Please keep cash ready at delivery time.
+
+      </div>
+
+      <!-- ================= PAY BUTTON ================= -->
+
+      <button
+        class="pay-btn"
+        id="payBtn"
+        onclick="validatePayment()"
+      >
+
+        Pay Now
+
+      </button>
+
+      <!-- ================= CONFIRM BUTTON ================= -->
+
+      <a
+        href="#"
+        class="confirm-btn"
+        id="confirmBtn"
+        onclick="confirmCOD()"
+      >
+
+        Confirm Order
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <div id="footer"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    /* ================= LOAD HEADER ================= */
+
+    fetch("header.html")
+    .then(response => response.text())
+    .then(data => {
+
+      document.getElementById("header")
+      .innerHTML = data;
+
+    });
+
+    /* ================= LOAD FOOTER ================= */
+
+    fetch("footer.html")
+    .then(response => response.text())
+    .then(data => {
+
+      document.getElementById("footer")
+      .innerHTML = data;
+
+    });
+
+    /* ================= GET DATA ================= */
+
+    let paymentMethod =
+    localStorage.getItem("paymentMethod");
+
+    let finalTotal =
+    localStorage.getItem("finalTotal");
+
+    /* ================= SHOW DATA ================= */
+
+    document.getElementById(
+      "selectedPaymentMethod"
+    ).innerText = paymentMethod;
+
+    document.getElementById(
+      "finalTotal"
+    ).innerText = "$" + finalTotal;
+
+    document.getElementById(
+      "orderAmount"
+    ).innerText = "$" + (finalTotal - 50);
+
+    /* ================= ELEMENTS ================= */
+
+    let cardSection =
+    document.getElementById("cardSection");
+
+    let upiSection =
+    document.getElementById("upiSection");
+
+    let codSection =
+    document.getElementById("codSection");
+
+    let payBtn =
+    document.getElementById("payBtn");
+
+    let confirmBtn =
+    document.getElementById("confirmBtn");
+
+    /* ================= SHOW SECTION ================= */
+
+    if(
+      paymentMethod === "Card" ||
+      paymentMethod === "Bank"
+    ){
+
+      cardSection.style.display = "block";
+      upiSection.style.display = "none";
+      codSection.style.display = "none";
+
+      payBtn.style.display = "block";
+      confirmBtn.style.display = "none";
+
+    }
+
+    else if(paymentMethod === "UPI"){
+
+      cardSection.style.display = "none";
+      upiSection.style.display = "block";
+      codSection.style.display = "none";
+
+      payBtn.style.display = "block";
+      confirmBtn.style.display = "none";
+
+    }
+
+    else if(paymentMethod === "COD"){
+
+      cardSection.style.display = "none";
+      upiSection.style.display = "none";
+      codSection.style.display = "block";
+
+      /* HIDE PAY BUTTON */
+
+      payBtn.style.display = "none";
+
+      /* SHOW CONFIRM BUTTON */
+
+      confirmBtn.style.display = "block";
+
+    }
+
+    /* ================= PAYMENT VALIDATION ================= */
+
+    function validatePayment(){
+
+      /* CARD & BANK */
+
+      if(
+        paymentMethod === "Card" ||
+        paymentMethod === "Bank"
+      ){
+
+        let cardName =
+        document.getElementById("cardName")
+        .value.trim();
+
+        let cardNumber =
+        document.getElementById("cardNumber")
+        .value.trim();
+
+        let expiry =
+        document.getElementById("expiry")
+        .value.trim();
+
+        let cvv =
+        document.getElementById("cvv")
+        .value.trim();
+
+        if(cardName === ""){
+
+          alert("Enter Card Holder Name");
+          return;
+
+        }
+
+        if(cardNumber.length != 16){
+
+          alert("Card Number Must Be 16 Digits");
+          return;
+
+        }
+
+        if(isNaN(cardNumber)){
+
+          alert("Card Number Must Contain Only Numbers");
+          return;
+
+        }
+
+        if(expiry === ""){
+
+          alert("Enter Expiry Date");
+          return;
+
+        }
+
+        if(cvv.length != 3){
+
+          alert("CVV Must Be 3 Digits");
+          return;
+
+        }
+
+        if(isNaN(cvv)){
+
+          alert("CVV Must Contain Only Numbers");
+          return;
+
+        }
+
+      }
+
+      /* ================= UPI ================= */
+
+      if(paymentMethod === "UPI"){
+
+        let upiId =
+        document.getElementById("upiId")
+        .value.trim();
+
+        if(upiId === ""){
+
+          alert("Enter UPI ID");
+          return;
+
+        }
+
+        if(!upiId.includes("@")){
+
+          alert("Enter Valid UPI ID");
+          return;
+
+        }
+
+      }
+
+      /* ================= SUCCESS ================= */
+
+      alert("Payment Successful!");
+
+      /* CLEAR STORAGE */
+
+      localStorage.removeItem("cartProducts");
+      localStorage.removeItem("cartTotal");
+      localStorage.removeItem("paymentMethod");
+      localStorage.removeItem("finalTotal");
+
+      /* REDIRECT */
+
+      window.location.href = "home.html";
+
+    }
+
+    /* ================= COD CONFIRM ================= */
+
+    function confirmCOD(){
+
+      alert("Order Confirmed Successfully!");
+
+      /* CLEAR STORAGE */
+
+      localStorage.removeItem("cartProducts");
+      localStorage.removeItem("cartTotal");
+      localStorage.removeItem("paymentMethod");
+      localStorage.removeItem("finalTotal");
+
+      /* REDIRECT */
+
+      window.location.href = "home.html";
+
+    }
+
+  </script>
+
+</body>
+
+</html>

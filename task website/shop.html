@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electro Shop</title>
+
+
+    <link rel="stylesheet" href="shop.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <div id="header"></div>
+
+    <!-- ================= PAGE BANNER ================= -->
+
+    <section class="page-banner">
+
+        <div class="container">
+
+            <h1>Shop</h1>
+
+            <p>
+                Home / Shop
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SHOP SECTION ================= -->
+
+    <section class="shop">
+
+        <div class="container shop-container">
+
+            <!-- ================= SIDEBAR ================= -->
+
+            <aside class="sidebar">
+
+                <h2>Categories</h2>
+
+                <ul class="category-list">
+
+                    <li><a href="#">💻 Laptops</a></li>
+                    <li><a href="#">📱 Mobiles</a></li>
+                    <li><a href="#">📺 Smart TV</a></li>
+                    <li><a href="#">🎧 Headphones</a></li>
+                    <li><a href="#">⌚ Accessories</a></li>
+                    <li><a href="#">🎮 Gaming</a></li>
+
+                </ul>
+
+            </aside>
+
+            <!-- ================= PRODUCTS ================= -->
+
+            <div class="products-section">
+
+                <div class="products-top">
+
+                    <h2>All Products</h2>
+
+                    <div class="sort-box">
+
+                        <select>
+
+              <option>Default Sorting</option>
+              <option>Latest</option>
+              <option>Price Low to High</option>
+              <option>Price High to Low</option>
+
+            </select>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= PRODUCT GRID ================= -->
+
+                <div class="product-grid">
+
+                    <!-- PRODUCT 1 -->
+
+                    <div class="product-card">
+
+                        <div class="sale-tag">
+                            Sale
+                        </div>
+
+                        <div class="product-image">
+
+                            <img src="gaminglaptop.jpg" alt="Laptop">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Gaming Laptop</h3>
+
+                            <p>
+                                Powerful laptop for gaming and work.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$950</span>
+
+                                <span class="old-price">$1200</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Gaming Laptop',
+                  950,
+                  'gaminglaptop.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT 2 -->
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <img src="product-2.png" alt="Watch">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Smart Watch</h3>
+
+                            <p>
+                                Stylish smartwatch with fitness tracker.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$650</span>
+
+                                <span class="old-price">$800</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Smart Watch',
+                  650,
+                  'product-2.png'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT 3 -->
+
+                    <div class="product-card">
+
+                        <div class="sale-tag">
+                            New
+                        </div>
+
+                        <div class="product-image">
+
+                            <img src="product-3.png" alt="Phone">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Smart Phones</h3>
+
+                            <p>
+                                Premium quality with premium looks.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$150</span>
+
+                                <span class="old-price">$220</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Smart Phones',
+                  150,
+                  'product-3.png'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT 4 -->
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <img src="tv.jpg" alt="TV">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Smart LED TV</h3>
+
+                            <p>
+                                Ultra HD smart television for home.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$1100</span>
+
+                                <span class="old-price">$1450</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Smart LED TV',
+                  1100,
+                  'tv.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT 5 -->
+
+                    <div class="product-card">
+
+                        <div class="sale-tag">
+                            Hot
+                        </div>
+
+                        <div class="product-image">
+
+                            <img src="product-4.png" alt="Camera">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Camera</h3>
+
+                            <p>
+                                Stylish with high quality.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$180</span>
+
+                                <span class="old-price">$240</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Camera',
+                  180,
+                  'product-4.png'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRODUCT 6 -->
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <img src="product-banner-2.jpg" alt="Headphone">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Wireless Headphone</h3>
+
+                            <p>
+                                Premium sound quality with deep bass.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$90</span>
+
+                                <span class="old-price">$120</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Wireless Headphone',
+                  90,
+                  'product-banner-2.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EXTRA PRODUCT 7 -->
+
+                    <div class="product-card extra-product" style="display:none;">
+
+                        <div class="sale-tag">
+                            New
+                        </div>
+
+                        <div class="product-image">
+
+                            <img src="product-banner.jpg" alt="Camera">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>DSLR Camera</h3>
+
+                            <p>
+                                Professional camera for photography.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$550</span>
+
+                                <span class="old-price">$700</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'DSLR Camera',
+                  550,
+                  'product-banner.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EXTRA PRODUCT 8 -->
+
+                    <div class="product-card extra-product" style="display:none;">
+
+                        <div class="product-image">
+
+                            <img src="speaker.jpg" alt="Speaker">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Bluetooth Speaker</h3>
+
+                            <p>
+                                Portable speaker with deep bass sound.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$120</span>
+
+                                <span class="old-price">$180</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Bluetooth Speaker',
+                  120,
+                  'speaker.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- EXTRA PRODUCT 9 -->
+
+                    <div class="product-card extra-product" style="display:none;">
+
+                        <div class="sale-tag">
+                            Hot
+                        </div>
+
+                        <div class="product-image">
+
+                            <img src="keyboard.jpg" alt="Keyboard">
+
+                        </div>
+
+                        <div class="product-content">
+
+                            <h3>Gaming Keyboard</h3>
+
+                            <p>
+                                RGB mechanical keyboard for gamers.
+                            </p>
+
+                            <div class="price">
+
+                                <span class="new-price">$95</span>
+
+                                <span class="old-price">$140</span>
+
+                            </div>
+
+                            <button class="cart-btn" onclick="addToCart(
+                  'Gaming Keyboard',
+                  95,
+                  'keyboard.jpg'
+                )">
+                Add To Cart
+              </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= LOAD MORE ================= -->
+
+                <div class="load-more-box">
+
+                    <button id="loadMoreBtn">
+            Load More Products
+          </button>
+
+                </div>
+
+                <!-- ================= PAGINATION ================= -->
+
+                <div class="pagination">
+
+                    <a href="#" class="active">1</a>
+                    <a href="#">2</a>
+                    <a href="#">3</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SCROLL TO TOP ================= -->
+
+    <button id="scrollTopBtn">
+    ↑
+  </button>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div id="footer"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+        /* ================= LOAD HEADER ================= */
+
+        fetch("header.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("header")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= LOAD FOOTER ================= */
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("footer")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= ADD TO CART ================= */
+
+        function addToCart(name, price, image) {
+
+            let cart =
+                JSON.parse(localStorage.getItem("cart")) || [];
+
+            let existingProduct =
+                cart.find(item => item.name === name);
+
+            if (existingProduct) {
+
+                existingProduct.quantity += 1;
+
+            } else {
+
+                cart.push({
+
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+
+                });
+
+            }
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            alert(name + " Added To Cart");
+
+        }
+
+        /* ================= LOAD MORE PRODUCTS ================= */
+
+        let loadMoreBtn =
+            document.getElementById("loadMoreBtn");
+
+        loadMoreBtn.addEventListener("click", function() {
+
+            let hiddenProducts =
+                document.querySelectorAll(".extra-product");
+
+            hiddenProducts.forEach(function(product) {
+
+                product.style.display = "block";
+
+            });
+
+            loadMoreBtn.style.display = "none";
+
+        });
+
+        /* ================= SCROLL TO TOP ================= */
+
+        let scrollBtn =
+            document.getElementById("scrollTopBtn");
+
+        window.onscroll = function() {
+
+            if (
+                document.body.scrollTop > 200 ||
+                document.documentElement.scrollTop > 200
+            ) {
+
+                scrollBtn.style.display = "flex";
+
+            } else {
+
+                scrollBtn.style.display = "none";
+
+            }
+
+        };
+
+        scrollBtn.onclick = function() {
+
+            window.scrollTo({
+
+                top: 0,
+                behavior: "smooth"
+
+            });
+
+        };
+    </script>
+
+</body>
+
+</html>

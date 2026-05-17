@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electro Checkout</title>
+
+    <link rel="stylesheet" href="checkout.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <div id="header"></div>
+
+    <!-- ================= PAGE BANNER ================= -->
+
+    <section class="page-banner">
+
+        <div class="container">
+
+            <h1>Checkout</h1>
+
+            <p>Home / Checkout</p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CHECKOUT SECTION ================= -->
+
+    <section class="checkout-section">
+
+        <div class="container checkout-container">
+
+            <!-- ================= BILLING FORM ================= -->
+
+            <div class="billing-form">
+
+                <h2>Billing Details</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>First Name</label>
+
+                            <input type="text" id="firstName" placeholder="Enter First Name">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Last Name</label>
+
+                            <input type="text" id="lastName" placeholder="Enter Last Name">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>Email Address</label>
+
+                            <input type="email" id="email" placeholder="Enter Email Address">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Mobile Number</label>
+
+                            <input type="text" id="mobile" placeholder="Enter Mobile Number">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Address</label>
+
+                        <input type="text" id="address" placeholder="Enter Address">
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>City</label>
+
+                            <input type="text" id="city" placeholder="Enter City">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>State</label>
+
+                            <input type="text" id="state" placeholder="Enter State">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>Country</label>
+
+                            <select id="country">
+
+                <option>India</option>
+                <option>USA</option>
+                <option>Canada</option>
+
+              </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>ZIP Code</label>
+
+                            <input type="text" id="zip" placeholder="Enter ZIP Code">
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Order Notes</label>
+
+                        <textarea placeholder="Write your notes here"></textarea>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- ================= ORDER SUMMARY ================= -->
+
+            <div class="order-summary">
+
+                <h2>Your Order</h2>
+
+                <!-- PRODUCTS -->
+
+                <div id="checkoutProducts"></div>
+
+                <!-- SHIPPING -->
+
+                <div class="product-item">
+
+                    <span>Shipping</span>
+
+                    <span>$50</span>
+
+                </div>
+
+                <!-- TOTAL -->
+
+                <div class="product-item summary-total">
+
+                    <span>Total</span>
+
+                    <span id="checkoutTotal">$0</span>
+
+                </div>
+
+                <!-- ================= PAYMENT ================= -->
+
+                <div class="payment-method">
+
+                    <h3>Payment Method</h3>
+
+                    <div class="payment-option">
+
+                        <input type="radio" name="payment" value="COD">
+
+                        <label>Cash On Delivery</label>
+
+                    </div>
+
+                    <div class="payment-option">
+
+                        <input type="radio" name="payment" value="Card">
+
+                        <label>Credit / Debit Card</label>
+
+                    </div>
+
+                    <div class="payment-option">
+
+                        <input type="radio" name="payment" value="UPI">
+
+                        <label>UPI Payment</label>
+
+                    </div>
+
+                    <div class="payment-option">
+
+                        <input type="radio" name="payment" value="Bank">
+
+                        <label>Net Banking</label>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= BUTTON ================= -->
+
+                <button type="button" class="place-order-btn" onclick="validateForm()">
+
+          Place Order
+
+        </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div id="footer"></div>
+
+    <!-- ================= SCROLL TO TOP BUTTON ================= -->
+
+    <button id="scrollTopBtn">
+
+    ↑
+
+  </button>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+        /* ================= LOAD HEADER ================= */
+
+        fetch("header.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("header")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= LOAD FOOTER ================= */
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("footer")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= LOAD CART DATA ================= */
+
+        let products = JSON.parse(
+            localStorage.getItem("cartProducts")
+        ) || [];
+
+        let total =
+            Number(localStorage.getItem("cartTotal")) || 0;
+
+        let shipping = 50;
+
+        let finalTotal = total + shipping;
+
+        let checkoutProducts =
+            document.getElementById("checkoutProducts");
+
+        /* ================= DISPLAY PRODUCTS ================= */
+
+        if (products.length === 0) {
+
+            checkoutProducts.innerHTML = `
+
+        <div class="product-item">
+
+          <span>No Products Added</span>
+
+          <span>$0</span>
+
+        </div>
+
+      `;
+
+        } else {
+
+            products.forEach(function(product) {
+
+                checkoutProducts.innerHTML += `
+
+          <div class="product-item">
+
+            <span>
+              ${product.name} × ${product.quantity}
+            </span>
+
+            <span>
+              $${product.total}
+            </span>
+
+          </div>
+
+        `;
+
+            });
+
+        }
+
+        /* ================= DISPLAY TOTAL ================= */
+
+        document.getElementById("checkoutTotal")
+            .innerText = "$" + finalTotal;
+
+        /* ================= VALIDATION ================= */
+
+        function validateForm() {
+
+            let firstName =
+                document.getElementById("firstName")
+                .value.trim();
+
+            let lastName =
+                document.getElementById("lastName")
+                .value.trim();
+
+            let email =
+                document.getElementById("email")
+                .value.trim();
+
+            let mobile =
+                document.getElementById("mobile")
+                .value.trim();
+
+            let address =
+                document.getElementById("address")
+                .value.trim();
+
+            let city =
+                document.getElementById("city")
+                .value.trim();
+
+            let state =
+                document.getElementById("state")
+                .value.trim();
+
+            let zip =
+                document.getElementById("zip")
+                .value.trim();
+
+            let payment =
+                document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+            if (firstName === "") {
+
+                alert("Enter First Name");
+                return;
+
+            }
+
+            if (lastName === "") {
+
+                alert("Enter Last Name");
+                return;
+
+            }
+
+            if (email === "") {
+
+                alert("Enter Email Address");
+                return;
+
+            }
+
+            if (!email.includes("@")) {
+
+                alert("Enter Valid Email");
+                return;
+
+            }
+
+            if (mobile === "") {
+
+                alert("Enter Mobile Number");
+                return;
+
+            }
+
+            if (mobile.length != 10) {
+
+                alert("Mobile Number Must Be 10 Digits");
+                return;
+
+            }
+
+            if (isNaN(mobile)) {
+
+                alert("Mobile Number Must Contain Only Numbers");
+                return;
+
+            }
+
+            if (address === "") {
+
+                alert("Enter Address");
+                return;
+
+            }
+
+            if (city === "") {
+
+                alert("Enter City");
+                return;
+
+            }
+
+            if (state === "") {
+
+                alert("Enter State");
+                return;
+
+            }
+
+            if (zip === "") {
+
+                alert("Enter ZIP Code");
+                return;
+
+            }
+
+            if (payment == null) {
+
+                alert("Select Payment Method");
+                return;
+
+            }
+
+            /* ================= SAVE DATA ================= */
+
+            localStorage.setItem(
+                "paymentMethod",
+                payment.value
+            );
+
+            localStorage.setItem(
+                "finalTotal",
+                finalTotal
+            );
+
+            /* ================= COD CONDITION ================= */
+
+            if (payment.value === "COD") {
+
+                alert(
+                    "Order Placed Successfully With Cash On Delivery"
+                );
+
+                window.location.href = "home.html";
+
+            } else {
+
+                alert("Proceed To Payment Page");
+
+                window.location.href = "payment.html";
+
+            }
+
+        }
+
+        /* ================= SCROLL TO TOP ================= */
+
+        let scrollBtn =
+            document.getElementById("scrollTopBtn");
+
+        window.onscroll = function() {
+
+            if (
+                document.body.scrollTop > 200 ||
+                document.documentElement.scrollTop > 200
+            ) {
+
+                scrollBtn.style.display = "block";
+
+            } else {
+
+                scrollBtn.style.display = "none";
+
+            }
+
+        };
+
+        scrollBtn.onclick = function() {
+
+            window.scrollTo({
+
+                top: 0,
+                behavior: "smooth"
+
+            });
+
+        };
+    </script>
+
+</body>
+
+</html>

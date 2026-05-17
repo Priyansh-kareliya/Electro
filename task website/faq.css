@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ================= PAGE BANNER ================= */
+
+.page-banner {
+    background: #ff9500;
+    color: white;
+    padding: 70px 0;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: 55px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-banner p {
+    font-size: 18px;
+}
+
+
+/* ================= FAQ SECTION ================= */
+
+.faq-section {
+    padding: 70px 0;
+}
+
+.faq-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.faq-title h2 {
+    font-size: 42px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.faq-title p {
+    color: #666;
+    font-size: 17px;
+}
+
+.accordion-item {
+    border: none;
+    border-radius: 12px !important;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.accordion-button {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 22px;
+    color: #333;
+    background: white;
+}
+
+.accordion-button:not(.collapsed) {
+    background: #ff9500;
+    color: white;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border: none;
+}
+
+.accordion-body {
+    padding: 22px;
+    font-size: 16px;
+    line-height: 30px;
+    color: #666;
+    background: white;
+}
+
+
+/* ================= HELP SECTION ================= */
+
+.help-box {
+    background: white;
+    padding: 45px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.help-box h3 {
+    font-size: 34px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.help-box p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.contact-btn {
+    display: inline-block;
+    background: #ff3b1f;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #d92d13;
+    color: white;
+    transform: translateY(-3px);
+}
+
+
+/* ================= SCROLL BUTTON ================= */
+
+#scrollTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: #ff3b1f;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#scrollTopBtn:hover {
+    background: #d92d13;
+    transform: translateY(-5px);
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px) {
+    .page-banner h1 {
+        font-size: 42px;
+    }
+    .faq-title h2 {
+        font-size: 34px;
+    }
+    .accordion-button {
+        font-size: 16px;
+    }
+    .help-box {
+        padding: 30px 20px;
+    }
+    .help-box h3 {
+        font-size: 28px;
+    }
+}
+
+@media(max-width:576px) {
+    .page-banner {
+        padding: 50px 0;
+    }
+    .page-banner h1 {
+        font-size: 34px;
+    }
+    .faq-title h2 {
+        font-size: 28px;
+    }
+    #scrollTopBtn {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+        right: 20px;
+        bottom: 20px;
+    }
+}

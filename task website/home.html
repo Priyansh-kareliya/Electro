@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Electro Home</title>
+
+    <link rel="stylesheet" href="home.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <div id="header"></div>
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="hero-container">
+
+            <!-- ================= SLIDER ================= -->
+
+            <div class="slider">
+
+                <div class="slides">
+
+                    <!-- ================= SLIDE 1 ================= -->
+
+                    <div class="slide">
+
+                        <div class="slide-text">
+
+                            <h4>SAVE UP TO $400</h4>
+
+                            <h1>On Selected Laptops & Smartphone</h1>
+
+                            <p>Terms and Condition Apply</p>
+
+                            <a href="shop.html" class="shop-btn">
+
+                Shop Now
+
+              </a>
+
+                        </div>
+
+                        <div class="slide-image">
+
+                            <img src="carousel-1.png" alt="Laptop">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ================= SLIDE 2 ================= -->
+
+                    <div class="slide">
+
+                        <div class="slide-text">
+
+                            <h4>BEST DEALS TODAY</h4>
+
+                            <h1>Latest Mobile Collection</h1>
+
+                            <p>Special Discount Available</p>
+
+                            <a href="shop.html" class="shop-btn">
+
+                Buy Now
+
+              </a>
+
+                        </div>
+
+                        <div class="slide-image">
+
+                            <img src="carousel-2.png" alt="Mobile">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ================= SLIDE 3 ================= -->
+
+                    <div class="slide">
+
+                        <div class="slide-text">
+
+                            <h4>GAMING ACCESSORIES</h4>
+
+                            <h1>High Performance Gaming Setup</h1>
+
+                            <p>Up To 50% Discount</p>
+
+                            <a href="shop.html" class="shop-btn">
+
+                Explore
+
+              </a>
+
+                        </div>
+
+                        <div class="slide-image">
+
+                            <img src="gaming.avif" alt="Gaming">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ================= SLIDE 4 ================= -->
+
+                    <div class="slide">
+
+                        <div class="slide-text">
+
+                            <h4>SMART TV COLLECTION</h4>
+
+                            <h1>Ultra HD Smart Television</h1>
+
+                            <p>Experience 4K Entertainment</p>
+
+                            <a href="shop.html" class="shop-btn">
+
+                Shop TV
+
+              </a>
+
+                        </div>
+
+                        <div class="slide-image">
+
+                            <img src="tv.jpg" alt="TV">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= OFFER CARD ================= -->
+
+            <div class="offer-card">
+
+                <img src="header-img.jpg" alt="Offer">
+
+                <div class="offer-content">
+
+                    <div class="offer-tag">
+
+                        Save $48
+
+                    </div>
+
+                    <h4>Special Offer</h4>
+
+                    <h2>Apple iPad Mini G2356</h2>
+
+                    <div class="price">
+
+                        <span class="old-price">
+
+              $1250
+
+            </span> $1050
+
+                    </div>
+
+                    <a href="shopcart.html" class="cart-btn">
+
+            Add To Cart
+
+          </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SCROLL TO TOP ================= -->
+
+    <button id="scrollTopBtn">
+
+    ↑
+
+  </button>
+
+    <!-- ================= FOOTER ================= -->
+
+    <div id="footer"></div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+        /* ================= LOAD HEADER ================= */
+
+        fetch("header.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("header")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= LOAD FOOTER ================= */
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+
+                document.getElementById("footer")
+                    .innerHTML = data;
+
+            });
+
+        /* ================= SCROLL BUTTON ================= */
+
+        let scrollBtn =
+            document.getElementById("scrollTopBtn");
+
+        /* SHOW BUTTON ON SCROLL */
+
+        window.onscroll = function() {
+
+            if (
+                document.body.scrollTop > 200 ||
+                document.documentElement.scrollTop > 200
+            ) {
+
+                scrollBtn.style.display = "flex";
+
+            } else {
+
+                scrollBtn.style.display = "none";
+
+            }
+
+        };
+
+        /* SCROLL TO TOP */
+
+        scrollBtn.onclick = function() {
+
+            window.scrollTo({
+
+                top: 0,
+                behavior: "smooth"
+
+            });
+
+        };
+    </script>
+
+</body>
+
+</html>

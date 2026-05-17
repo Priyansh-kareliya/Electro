@@ -1,0 +1,398 @@
+/* ================= GOOGLE FONT ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ================= RESET ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f5f5f5;
+}
+
+.container{
+  width:90%;
+  margin:auto;
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar{
+  width:100%;
+  background:#f3f3f3;
+  border-bottom:1px solid #ddd;
+  padding:12px 0;
+  font-size:14px;
+}
+
+.top-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.top-left,
+.top-right{
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.top-left a,
+.top-right a,
+.top-right span{
+  color:#555;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.top-left a:hover,
+.top-right a:hover{
+  color:#ff9800;
+}
+
+.top-center{
+  color:#111;
+  font-weight:500;
+}
+
+/* ================= MAIN HEADER ================= */
+
+.main-header{
+  width:100%;
+  background:#fff;
+  padding:28px 0;
+}
+
+.header-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+/* ================= LOGO ================= */
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon{
+  width:45px;
+  height:45px;
+  background:#ff5a00;
+  border-radius:10px;
+}
+
+.logo h1{
+  font-size:55px;
+  color:#ff9800;
+  font-weight:700;
+  line-height:1;
+}
+
+/* ================= SEARCH BOX ================= */
+
+.search-box{
+  flex:1;
+  max-width:700px;
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border:2px solid #e5e5e5;
+  border-radius:50px;
+  overflow:hidden;
+  height:64px;
+}
+
+.search-box input{
+  flex:1;
+  height:100%;
+  border:none;
+  outline:none;
+  padding:0 25px;
+  font-size:18px;
+  color:#555;
+}
+
+.search-box input::placeholder{
+  color:#888;
+}
+
+.search-box select{
+  width:170px;
+  height:100%;
+  border:none;
+  outline:none;
+  border-left:1px solid #ddd;
+  padding:0 20px;
+  font-size:17px;
+  color:#555;
+  cursor:pointer;
+  background:#fff;
+}
+
+.search-btn{
+  width:95px;
+  height:100%;
+  border:none;
+  background:#ff9800;
+  color:#111;
+  font-size:28px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.search-btn:hover{
+  background:#ff8800;
+}
+
+/* ================= HEADER ICONS ================= */
+
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.icon-circle{
+  width:52px;
+  height:52px;
+  border:1px solid #ddd;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:22px;
+  color:#333;
+  background:#fff;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.icon-circle:hover{
+  background:#ff9800;
+  color:#fff;
+  border-color:#ff9800;
+}
+
+.cart-price{
+  font-size:28px;
+  font-weight:600;
+  color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  width:100%;
+  background:#ff9800;
+  padding:20px 0;
+}
+
+.nav-content{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* ================= CATEGORY DROPDOWN ================= */
+
+.categories-dropdown{
+  position:relative;
+}
+
+.categories-btn{
+  background:none;
+  border:none;
+  color:#fff;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.category-menu{
+  position:absolute;
+  top:55px;
+  left:0;
+  width:250px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+  overflow:hidden;
+  opacity:0;
+  visibility:hidden;
+  transition:0.3s;
+  z-index:100;
+}
+
+.categories-dropdown:hover .category-menu{
+  opacity:1;
+  visibility:visible;
+}
+
+.category-menu a{
+  display:block;
+  padding:15px 20px;
+  color:#444;
+  text-decoration:none;
+  border-bottom:1px solid #eee;
+  transition:0.3s;
+}
+
+.category-menu a:hover{
+  background:#ff9800;
+  color:#fff;
+}
+
+/* ================= MENU ================= */
+
+.menu{
+  display:flex;
+  list-style:none;
+  gap:45px;
+}
+
+.menu li a{
+  color:#111;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.menu li a:hover{
+  color:#fff;
+}
+
+/* ================= CALL BUTTON ================= */
+
+.call-btn{
+  background:#ff4b3e;
+  color:#fff;
+  padding:14px 28px;
+  border-radius:40px;
+  font-size:18px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.call-btn:hover{
+  background:#ff2d1c;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1200px){
+
+  .header-content{
+    flex-wrap:wrap;
+  }
+
+  .search-box{
+    order:3;
+    width:100%;
+    max-width:100%;
+  }
+
+  .nav-content{
+    flex-wrap:wrap;
+    gap:20px;
+  }
+
+  .menu{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+}
+
+
+
+@media(max-width:768px){
+
+  .top-content{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+
+  .logo h1{
+    font-size:42px;
+  }
+
+  .search-box{
+    height:55px;
+  }
+
+  .search-box input{
+    font-size:15px;
+  }
+
+  .search-box select{
+    width:130px;
+    font-size:14px;
+  }
+
+  .search-btn{
+    width:70px;
+    font-size:22px;
+  }
+
+  .menu{
+    gap:20px;
+  }
+
+  .menu li a{
+    font-size:16px;
+  }
+
+  .call-btn{
+    font-size:15px;
+    padding:12px 20px;
+  }
+}
+
+@media(max-width:576px){
+
+  .header-icons{
+    width:100%;
+    justify-content:center;
+  }
+
+  .search-box{
+    flex-direction:column;
+    height:auto;
+    border-radius:15px;
+  }
+
+  .search-box input,
+  .search-box select,
+  .search-btn{
+    width:100%;
+    border:none;
+  }
+
+  .search-box select{
+    border-top:1px solid #ddd;
+    border-bottom:1px solid #ddd;
+    height:55px;
+  }
+
+  .search-btn{
+    height:55px;
+  }
+
+  .menu{
+    justify-content:center;
+    gap:15px;
+  }
+}

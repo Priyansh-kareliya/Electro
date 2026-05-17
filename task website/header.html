@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Electro Header</title>
+
+  <link rel="stylesheet" href="header.css">
+
+</head>
+
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+
+  <div class="top-bar">
+
+    <div class="container top-content">
+
+      <!-- LEFT LINKS -->
+
+      <div class="top-left">
+
+        <a href="contact.html">Help</a>
+
+        <a href="contact.html">Support</a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
+      <!-- CENTER TEXT -->
+
+      <div class="top-center">
+
+        Call Us: (+012) 1234 567890
+
+      </div>
+
+      <!-- RIGHT LINKS -->
+
+      <div class="top-right">
+
+        <span>USD</span>
+
+        <span>English</span>
+
+        <a href="login.html">Login</a>
+
+        <a href="registration.html">Register</a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= MAIN HEADER ================= -->
+
+  <header class="main-header">
+
+    <div class="container header-content">
+
+      <!-- LOGO -->
+
+      <div class="logo">
+
+        <div class="logo-icon"></div>
+
+        <h1>Electro</h1>
+
+      </div>
+
+      <!-- SEARCH BOX -->
+
+      <div class="search-box">
+
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search Looking For?"
+          aria-label="Search Products"
+        >
+
+        
+
+        <button class="search-btn">
+
+          🔍
+
+        </button>
+
+      </div>
+
+      <!-- HEADER ICONS -->
+
+      <div class="header-icons">
+
+        <!-- CART -->
+
+        <a href="shopcart.html" class="icon-circle">
+
+          🛒
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="navbar">
+
+    <div class="container nav-content">
+
+      <!-- CATEGORY DROPDOWN -->
+
+      <div class="categories-dropdown">
+
+        <button class="categories-btn">
+
+          ☰ All Categories
+
+        </button>
+
+        <!-- CATEGORY MENU -->
+
+        <div class="category-menu">
+
+          <a href="shop.html?category=laptop">
+
+            💻 Laptops
+
+          </a>
+
+          <a href="shop.html?category=mobile">
+
+            📱 Mobiles
+
+          </a>
+
+          <a href="shop.html?category=accessories">
+
+            🎧 Accessories
+
+          </a>
+
+          <a href="shop.html?category=gaming">
+
+            🎮 Gaming
+
+          </a>
+
+          <a href="shop.html?category=tv">
+
+            📺 Smart TV
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- MENU -->
+<!-- MENU -->
+
+<ul class="menu">
+
+  <li>
+    <a href="home.html">Home</a>
+  </li>
+
+  <li>
+    <a href="shop.html">Shop</a>
+  </li>
+
+  <li>
+    <a href="shopcart.html">Shop Cart</a>
+  </li>
+
+  <li>
+    <a href="checkout.html">Checkout</a>
+  </li>
+
+  <li>
+    <a href="contact.html">Contact</a>
+  </li>
+
+  
+
+  <!-- ABOUT US -->
+
+  <li>
+    <a href="about.html">About Us</a>
+  </li>
+
+  <!-- FAQ -->
+
+  <li>
+    <a href="faq.html">FAQ</a>
+  </li>
+
+  <li>
+    <a href="account.html">👤 My Account</a>
+  </li>
+
+</ul>
+
+      <!-- CALL BUTTON -->
+
+      <a
+        href="tel:+919876543210"
+        class="call-btn"
+      >
+
+        📱 +91 98765 43210
+
+      </a>
+
+    </div>
+
+  </nav>
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+    /* ================= CATEGORY SELECT ================= */
+
+    document
+    .getElementById("categorySelect")
+    .addEventListener("change", function () {
+
+      window.location.href = this.value;
+
+    });
+
+    /* ================= SEARCH BUTTON ================= */
+
+    document
+    .querySelector(".search-btn")
+    .addEventListener("click", function () {
+
+      let search =
+      document.getElementById("searchInput").value;
+
+      let category =
+      document.getElementById("categorySelect").value;
+
+      let separator =
+      category.includes("?") ? "&" : "?";
+
+      window.location.href =
+      category +
+      separator +
+      "search=" +
+      encodeURIComponent(search);
+
+    });
+
+    /* ================= UPDATE CART PRICE ================= */
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+      total += item.price * item.quantity;
+
+    });
+
+    const cartPrice =
+    document.querySelector(".cart-price");
+
+    if (cartPrice) {
+
+      cartPrice.innerText =
+      "$" + total.toFixed(2);
+
+    }
+
+  </script>
+
+</body>
+
+</html>

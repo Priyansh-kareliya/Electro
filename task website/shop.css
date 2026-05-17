@@ -1,0 +1,323 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: Arial, sans-serif;
+ }
+ 
+ body {
+     background: #f3f3f3;
+ }
+ 
+ html {
+     scroll-behavior: smooth;
+ }
+ 
+ a {
+     text-decoration: none;
+ }
+ 
+ .container {
+     width: 90%;
+     margin: auto;
+ }
+ /* ================= PAGE TITLE ================= */
+ 
+ .page-banner {
+     background: linear-gradient(135deg, #ff9500, #ff3b1f);
+     color: white;
+     padding: 70px 0;
+     text-align: center;
+ }
+ 
+ .page-banner h1 {
+     font-size: 55px;
+     margin-bottom: 10px;
+ }
+ 
+ .page-banner p {
+     font-size: 18px;
+ }
+ /* ================= SHOP SECTION ================= */
+ 
+ .shop {
+     padding: 60px 0;
+ }
+ 
+ .shop-container {
+     display: grid;
+     grid-template-columns: 1fr 3fr;
+     gap: 30px;
+ }
+ /* ================= SIDEBAR ================= */
+ 
+ .sidebar {
+     background: white;
+     padding: 25px;
+     border-radius: 12px;
+     height: fit-content;
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+ }
+ 
+ .sidebar h2 {
+     margin-bottom: 20px;
+     color: #444;
+     font-size: 28px;
+ }
+ 
+ .category-list {
+     list-style: none;
+ }
+ 
+ .category-list li {
+     margin-bottom: 18px;
+ }
+ 
+ .category-list a {
+     color: #666;
+     font-size: 18px;
+     transition: 0.3s;
+ }
+ 
+ .category-list a:hover {
+     color: #ff9500;
+     padding-left: 8px;
+ }
+ /* ================= PRODUCTS ================= */
+ 
+ .products-top {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 30px;
+     flex-wrap: wrap;
+     gap: 20px;
+ }
+ 
+ .products-top h2 {
+     color: #444;
+     font-size: 35px;
+ }
+ 
+ .sort-box select {
+     padding: 12px 20px;
+     border: none;
+     outline: none;
+     border-radius: 8px;
+     background: white;
+     font-size: 16px;
+     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+     cursor: pointer;
+ }
+ 
+ .product-grid {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+     gap: 25px;
+ }
+ /* ================= PRODUCT CARD ================= */
+ 
+ .product-card {
+     background: white;
+     border-radius: 15px;
+     overflow: hidden;
+     transition: 0.3s;
+     position: relative;
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+ }
+ 
+ .product-card:hover {
+     transform: translateY(-8px);
+     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+ }
+ 
+ .product-image {
+     background: #f7f7f7;
+     text-align: center;
+     padding: 30px;
+ }
+ 
+ .product-image img {
+     width: 100%;
+     max-width: 220px;
+     height: 220px;
+     object-fit: contain;
+     transition: 0.3s;
+ }
+ 
+ .product-card:hover .product-image img {
+     transform: scale(1.08);
+ }
+ 
+ .sale-tag {
+     position: absolute;
+     top: 15px;
+     left: 15px;
+     background: #ff3b1f;
+     color: white;
+     padding: 8px 15px;
+     border-radius: 20px;
+     font-size: 14px;
+     font-weight: bold;
+ }
+ 
+ .product-content {
+     padding: 25px;
+     text-align: center;
+ }
+ 
+ .product-content h3 {
+     font-size: 24px;
+     color: #444;
+     margin-bottom: 12px;
+ }
+ 
+ .product-content p {
+     color: #777;
+     margin-bottom: 18px;
+     font-size: 15px;
+     line-height: 24px;
+ }
+ 
+ .price {
+     margin-bottom: 20px;
+ }
+ 
+ .new-price {
+     color: #ff9500;
+     font-size: 28px;
+     font-weight: bold;
+     margin-right: 10px;
+ }
+ 
+ .old-price {
+     color: #999;
+     text-decoration: line-through;
+     font-size: 18px;
+ }
+ 
+ .cart-btn {
+     display: inline-block;
+     background: #ff9500;
+     color: white;
+     padding: 14px 28px;
+     border-radius: 30px;
+     transition: 0.3s;
+     font-weight: bold;
+     border: none;
+     cursor: pointer;
+ }
+ 
+ .cart-btn:hover {
+     background: #ff7b00;
+     transform: translateY(-3px);
+ }
+ /* ================= LOAD MORE ================= */
+ 
+ .load-more-box {
+     text-align: center;
+     margin-top: 45px;
+ }
+ 
+ #loadMoreBtn {
+     border: none;
+     background: #ff9500;
+     color: white;
+     padding: 16px 35px;
+     border-radius: 40px;
+     font-size: 18px;
+     font-weight: bold;
+     cursor: pointer;
+     transition: 0.3s;
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+ }
+ 
+ #loadMoreBtn:hover {
+     background: #ff6f00;
+     transform: translateY(-3px);
+ }
+ /* ================= PAGINATION ================= */
+ 
+ .pagination {
+     margin-top: 50px;
+     display: flex;
+     justify-content: center;
+     gap: 15px;
+ }
+ 
+ .pagination a {
+     width: 45px;
+     height: 45px;
+     background: white;
+     color: #444;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     border-radius: 50%;
+     font-weight: bold;
+     transition: 0.3s;
+     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+ }
+ 
+ .pagination a:hover,
+ .pagination .active {
+     background: #ff9500;
+     color: white;
+ }
+ /* ================= SCROLL TO TOP ================= */
+ 
+ #scrollTopBtn {
+     position: fixed;
+     bottom: 30px;
+     right: 30px;
+     width: 55px;
+     height: 55px;
+     border: none;
+     border-radius: 50%;
+     background: #ff9500;
+     color: white;
+     font-size: 26px;
+     font-weight: bold;
+     cursor: pointer;
+     display: none;
+     justify-content: center;
+     align-items: center;
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+     transition: 0.3s;
+     z-index: 999;
+ }
+ 
+ #scrollTopBtn:hover {
+     background: #ff6f00;
+     transform: translateY(-5px);
+ }
+ /* ================= RESPONSIVE ================= */
+ 
+ @media(max-width:992px) {
+     .shop-container {
+         grid-template-columns: 1fr;
+     }
+     .product-grid {
+         grid-template-columns: repeat(2, 1fr);
+     }
+ }
+ 
+ @media(max-width:600px) {
+     .page-banner h1 {
+         font-size: 40px;
+     }
+     .product-grid {
+         grid-template-columns: 1fr;
+     }
+     .products-top {
+         flex-direction: column;
+         align-items: flex-start;
+     }
+     #scrollTopBtn {
+         width: 48px;
+         height: 48px;
+         font-size: 22px;
+         right: 20px;
+         bottom: 20px;
+     }
+ }

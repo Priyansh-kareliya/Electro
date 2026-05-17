@@ -1,0 +1,386 @@
+/* ================= GOOGLE FONT ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ================= RESET ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f3f3f3;
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero{
+  width:100%;
+  padding:40px 0;
+  background:#f3f3f3;
+}
+
+.hero-container{
+  width:90%;
+  margin:auto;
+  display:grid;
+  grid-template-columns:3fr 1fr;
+  gap:20px;
+  align-items:stretch;
+}
+
+/* ================= SLIDER ================= */
+
+.slider{
+  position:relative;
+  overflow:hidden;
+  background:#efefef;
+  border-radius:12px;
+  height:620px;
+}
+
+.slides{
+  display:flex;
+  width:400%;
+  height:100%;
+  animation:sliderAnimation 20s infinite;
+}
+
+.slide{
+  width:25%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:70px;
+  gap:40px;
+}
+
+/* ================= TEXT ================= */
+
+.slide-text{
+  width:50%;
+}
+
+.slide-text h4{
+  font-size:20px;
+  letter-spacing:5px;
+  color:#666;
+  margin-bottom:25px;
+  font-weight:600;
+}
+
+.slide-text h1{
+  font-size:68px;
+  line-height:82px;
+  color:#444;
+  font-weight:700;
+  margin-bottom:25px;
+}
+
+.slide-text p{
+  font-size:22px;
+  color:#666;
+  margin-bottom:35px;
+}
+
+/* ================= BUTTON ================= */
+
+.shop-btn{
+  display:inline-block;
+  background:#ff9800;
+  color:#fff;
+  text-decoration:none;
+  padding:16px 40px;
+  border-radius:50px;
+  font-size:20px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.shop-btn:hover{
+  background:#ff8800;
+  transform:translateY(-3px);
+}
+
+/* ================= IMAGE ================= */
+
+.slide-image{
+  width:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.slide-image img{
+  width:100%;
+  max-width:460px;
+  object-fit:contain;
+}
+
+/* ================= OFFER CARD ================= */
+
+.offer-card{
+  position:relative;
+  overflow:hidden;
+  border-radius:12px;
+  height:620px;
+}
+
+.offer-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.offer-content{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  text-align:center;
+  color:#fff;
+}
+
+.offer-tag{
+  display:inline-block;
+  background:#ff9800;
+  padding:12px 30px;
+  border-radius:10px;
+  font-size:20px;
+  margin-bottom:25px;
+}
+
+.offer-content h4{
+  color:#ff9800;
+  font-size:24px;
+  margin-bottom:20px;
+}
+
+.offer-content h2{
+  font-size:42px;
+  line-height:58px;
+  margin-bottom:25px;
+  font-weight:700;
+}
+
+.price{
+  font-size:28px;
+  margin-bottom:30px;
+  font-weight:600;
+}
+
+.old-price{
+  text-decoration:line-through;
+  color:#ddd;
+  margin-right:10px;
+}
+
+.cart-btn{
+  display:inline-block;
+  background:#ff9800;
+  color:#fff;
+  text-decoration:none;
+  padding:15px 35px;
+  border-radius:50px;
+  font-size:20px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.cart-btn:hover{
+  background:#ff8800;
+  transform:translateY(-3px);
+}
+
+/* ================= SLIDER ANIMATION ================= */
+
+@keyframes sliderAnimation{
+
+  0%{
+    transform:translateX(0%);
+  }
+
+  20%{
+    transform:translateX(0%);
+  }
+
+  25%{
+    transform:translateX(-25%);
+  }
+
+  45%{
+    transform:translateX(-25%);
+  }
+
+  50%{
+    transform:translateX(-50%);
+  }
+
+  70%{
+    transform:translateX(-50%);
+  }
+
+  75%{
+    transform:translateX(-75%);
+  }
+
+  95%{
+    transform:translateX(-75%);
+  }
+
+  100%{
+    transform:translateX(0%);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1200px){
+
+  .slide-text h1{
+    font-size:52px;
+    line-height:68px;
+  }
+
+  .slide{
+    padding:50px;
+  }
+}
+
+@media(max-width:992px){
+
+  .hero-container{
+    grid-template-columns:1fr;
+  }
+
+  .slider{
+    height:auto;
+  }
+
+  .slide{
+    flex-direction:column-reverse;
+    text-align:center;
+    padding:50px 30px;
+  }
+
+  .slide-text,
+  .slide-image{
+    width:100%;
+  }
+
+  .slide-text h1{
+    font-size:46px;
+    line-height:60px;
+  }
+
+  .offer-card{
+    height:500px;
+  }
+}
+
+@media(max-width:768px){
+
+  .slide-text h4{
+    font-size:16px;
+    letter-spacing:3px;
+  }
+
+  .slide-text h1{
+    font-size:38px;
+    line-height:50px;
+  }
+
+  .slide-text p{
+    font-size:18px;
+  }
+
+  .shop-btn,
+  .cart-btn{
+    padding:14px 28px;
+    font-size:18px;
+  }
+
+  .offer-content h2{
+    font-size:32px;
+    line-height:45px;
+  }
+}
+
+@media(max-width:576px){
+
+  .hero-container{
+    width:95%;
+  }
+
+  .slide{
+    padding:35px 20px;
+  }
+
+  .slide-text h1{
+    font-size:30px;
+    line-height:42px;
+  }
+
+  .slide-text p{
+    font-size:16px;
+  }
+
+  .offer-card{
+    height:420px;
+  }
+
+  .offer-content h2{
+    font-size:24px;
+    line-height:36px;
+  }
+
+  .price{
+    font-size:22px;
+  }
+}
+
+/* ================= SCROLL TO TOP ================= */
+
+#scrollTopBtn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:55px;
+  height:55px;
+  border:none;
+  border-radius:50%;
+  background:#ff9500;
+  color:white;
+  font-size:26px;
+  font-weight:bold;
+  cursor:pointer;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:0.3s;
+  z-index:999;
+}
+
+#scrollTopBtn:hover{
+  background:#ff6f00;
+  transform:translateY(-5px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+
+  #scrollTopBtn{
+    width:48px;
+    height:48px;
+    font-size:22px;
+    right:20px;
+    bottom:20px;
+  }
+
+}

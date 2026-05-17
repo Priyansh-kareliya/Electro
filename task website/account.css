@@ -1,0 +1,255 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+     font-family: Arial, sans-serif;
+ }
+ 
+ body {
+     background: #f5f5f5;
+     color: #444;
+ }
+ 
+ a {
+     text-decoration: none;
+ }
+ 
+ .container {
+     width: 90%;
+     margin: auto;
+ }
+ /* ================= PAGE BANNER ================= */
+ 
+ .page-banner {
+     background: #ff9500;
+     color: white;
+     text-align: center;
+     padding: 70px 0;
+ }
+ 
+ .page-banner h1 {
+     font-size: 55px;
+     margin-bottom: 10px;
+ }
+ 
+ .page-banner p {
+     font-size: 18px;
+ }
+ /* ================= ACCOUNT SECTION ================= */
+ 
+ .account-section {
+     padding: 60px 0;
+ }
+ 
+ .account-container {
+     display: grid;
+     grid-template-columns: 300px 1fr;
+     gap: 30px;
+ }
+ /* ================= SIDEBAR ================= */
+ 
+ .account-sidebar {
+     background: white;
+     border-radius: 10px;
+     padding: 30px;
+     height: fit-content;
+ }
+ 
+ .profile-box {
+     text-align: center;
+     margin-bottom: 30px;
+ }
+ 
+ .profile-box img {
+     width: 120px;
+     height: 120px;
+     border-radius: 50%;
+     object-fit: cover;
+     margin-bottom: 15px;
+     border: 4px solid #ff9500;
+ }
+ 
+ .profile-box h2 {
+     font-size: 32px;
+     margin-bottom: 10px;
+     color: #222;
+ }
+ 
+ .profile-box p {
+     color: #777;
+ }
+ 
+ .sidebar-menu a {
+     display: block;
+     padding: 15px 20px;
+     margin-bottom: 15px;
+     background: #f7f7f7;
+     color: #444;
+     border-radius: 8px;
+     transition: 0.3s;
+     font-size: 17px;
+ }
+ 
+ .sidebar-menu a:hover {
+     background: #ff9500;
+     color: white;
+ }
+ /* ================= CONTENT ================= */
+ 
+ .account-content {
+     display: flex;
+     flex-direction: column;
+     gap: 30px;
+ }
+ 
+ .account-card {
+     background: white;
+     padding: 35px;
+     border-radius: 10px;
+ }
+ 
+ .account-card h2 {
+     font-size: 40px;
+     margin-bottom: 30px;
+     color: #222;
+ }
+ /* ================= INFO GRID ================= */
+ 
+ .info-grid {
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+     gap: 20px;
+ }
+ 
+ .info-box {
+     background: #f7f7f7;
+     padding: 20px;
+     border-radius: 8px;
+ }
+ 
+ .info-box h4 {
+     color: #ff9500;
+     margin-bottom: 10px;
+     font-size: 22px;
+ }
+ 
+ .info-box p {
+     font-size: 18px;
+     color: #555;
+ }
+ /* ================= INPUTS ================= */
+ 
+ .edit-input {
+     width: 100%;
+     padding: 12px;
+     border: 1px solid #ddd;
+     border-radius: 5px;
+     font-size: 16px;
+     outline: none;
+ }
+ /* ================= BUTTONS ================= */
+ 
+ .btn-group {
+     margin-top: 30px;
+     display: flex;
+     gap: 15px;
+     flex-wrap: wrap;
+ }
+ 
+ .edit-btn,
+ .save-btn,
+ .cancel-btn {
+     border: none;
+     padding: 15px 30px;
+     border-radius: 40px;
+     font-size: 17px;
+     font-weight: bold;
+     cursor: pointer;
+     transition: 0.3s;
+ }
+ 
+ .edit-btn {
+     background: #ff3b1f;
+     color: white;
+ }
+ 
+ .edit-btn:hover {
+     background: #d92d13;
+ }
+ 
+ .save-btn {
+     background: #28a745;
+     color: white;
+     display: none;
+ }
+ 
+ .save-btn:hover {
+     background: #1d7f34;
+ }
+ 
+ .cancel-btn {
+     background: #777;
+     color: white;
+     display: none;
+ }
+ 
+ .cancel-btn:hover {
+     background: #555;
+ }
+ /* ================= ORDER TABLE ================= */
+ 
+ .order-table {
+     width: 100%;
+     border-collapse: collapse;
+ }
+ 
+ .order-table th {
+     background: #ff9500;
+     color: white;
+     padding: 15px;
+     text-align: center;
+ }
+ 
+ .order-table td {
+     padding: 15px;
+     border-bottom: 1px solid #eee;
+     text-align: center;
+ }
+ 
+ .status {
+     padding: 8px 15px;
+     border-radius: 20px;
+     color: white;
+     font-size: 14px;
+ }
+ 
+ .delivered {
+     background: green;
+ }
+ 
+ .pending {
+     background: orange;
+ }
+ /* ================= RESPONSIVE ================= */
+ 
+ @media(max-width:992px) {
+     .account-container {
+         grid-template-columns: 1fr;
+     }
+     .info-grid {
+         grid-template-columns: 1fr;
+     }
+ }
+ 
+ @media(max-width:600px) {
+     .page-banner h1 {
+         font-size: 40px;
+     }
+     .account-card h2 {
+         font-size: 30px;
+     }
+     .order-table {
+         display: block;
+         overflow-x: auto;
+     }
+ }
